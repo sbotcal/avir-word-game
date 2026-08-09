@@ -1,1106 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AVIR - RBGS Pallikaranai | Kids Word Match Game</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(135deg, #dff6ff, #fff3d6);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .game-container {
-            width: 95%;
-            max-width: 950px;
-            background: white;
-            border-radius: 28px;
-            padding: 25px;
-            margin: 20px;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
-            text-align: center;
-        }
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        .school-name {
-            font-size: 17px;
-            font-weight: bold;
-            color: #555;
-            margin-bottom: 5px;
-        }
-
-        h1 {
-            margin: 5px 0;
-            font-size: 38px;
-            color: #ff6333;
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 18px;
-            margin: 10px 0 25px;
-        }
-
-        /* =========================
-           SCORE
-        ========================= */
-
-        .score-board {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            background: #f7f7f7;
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 25px;
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        .score-item {
-            padding: 5px 10px;
-        }
-
-        /* =========================
-           GAME
-        ========================= */
-
-        .game-area {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 35px;
-            margin-top: 15px;
-        }
-
-        .section-title {
-            font-size: 23px;
-            margin-bottom: 15px;
-            color: #444;
-        }
-
-        /* =========================
-           PICTURE
-        ========================= */
-
-        .picture-card {
-            background: #eef9ff;
-            border: 4px solid #62c6ff;
-            border-radius: 22px;
-            padding: 30px 20px;
-            cursor: default;
-            min-height: 260px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .picture {
-            font-size: 105px;
-            line-height: 1.2;
-        }
-
-        .picture-name {
-            font-size: 22px;
-            font-weight: bold;
-            margin-top: 18px;
-            color: #333;
-        }
-
-        /* =========================
-           WORD BUTTONS
-        ========================= */
-
-        .words {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .word-button {
-            width: 100%;
-            border: 3px solid transparent;
-            background: #fff0a8;
-            border-radius: 17px;
-            padding: 17px;
-            font-size: 24px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .word-button:hover {
-            transform: scale(1.03);
-            background: #ffe477;
-        }
-
-        .word-button:active {
-            transform: scale(0.98);
-        }
-
-        .correct {
-            background: #b8f5c1 !important;
-            border-color: #28a745 !important;
-        }
-
-        .wrong {
-            background: #ffd0d0 !important;
-            border-color: #dc3545 !important;
-        }
-
-        /* =========================
-           MESSAGE
-        ========================= */
-
-        .message {
-            min-height: 45px;
-            margin-top: 22px;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        /* =========================
-           BUTTONS
-        ========================= */
-
-        .next-button,
-        .restart-button {
-            border: none;
-            border-radius: 15px;
-            padding: 14px 30px;
-            font-size: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 8px;
-            transition: transform 0.2s;
-        }
-
-        .next-button {
-            background: #4caf50;
-            color: white;
-        }
-
-        .restart-button {
-            background: #ff9800;
-            color: white;
-        }
-
-        .next-button:hover,
-        .restart-button:hover {
-            transform: scale(1.05);
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* =========================
-           PROGRESS
-        ========================= */
-
-        .progress {
-            margin-top: 20px;
-            font-size: 18px;
-            color: #555;
-        }
-
-        /* =========================
-           FINAL SCREEN
-        ========================= */
-
-        .final-screen {
-            padding: 25px;
-        }
-
-        .final-screen h2 {
-            font-size: 36px;
-            color: #ff6333;
-        }
-
-        .final-score {
-            font-size: 45px;
-            font-weight: bold;
-            color: #ff6333;
-            margin: 20px;
-        }
-
-        .stars {
-            font-size: 48px;
-            margin: 15px;
-        }
-
-        .final-message {
-            font-size: 20px;
-            color: #555;
-        }
-
-        /* =========================
-           FOOTER / BRANDING
-        ========================= */
-
-        .developer-credit {
-            margin-top: 30px;
-            padding-top: 18px;
-            border-top: 1px solid #e5e5e5;
-            color: #777;
-            font-size: 14px;
-        }
-
-        .developer-credit strong {
-            color: #ff6333;
-            font-size: 15px;
-        }
-
-        .learning-text {
-            margin-top: 5px;
-            font-size: 12px;
-            color: #999;
-        }
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 700px) {
-
-            body {
-                align-items: flex-start;
-            }
-
-            .game-container {
-                margin: 10px;
-                padding: 18px;
-            }
-
-            h1 {
-                font-size: 29px;
-            }
-
-            .subtitle {
-                font-size: 16px;
-            }
-
-            .school-name {
-                font-size: 14px;
-            }
-
-            .score-board {
-                font-size: 15px;
-                padding: 12px 5px;
-            }
-
-            .score-item {
-                padding: 2px;
-            }
-
-            .game-area {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .picture {
-                font-size: 80px;
-            }
-
-            .picture-card {
-                min-height: 220px;
-            }
-
-            .section-title {
-                font-size: 20px;
-            }
-
-            .word-button {
-                font-size: 20px;
-                padding: 15px;
-            }
-
-            .message {
-                font-size: 21px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 10 Mathematics - Statistics Mock Test</title>
+<style>
+:root{
+  --primary:#8e245f;
+  --primary2:#b92f78;
+  --bg:#f5f6fa;
+  --card:#ffffff;
+  --text:#222;
+  --muted:#6b7280;
+  --good:#15803d;
+  --bad:#dc2626;
+  --border:#e5e7eb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);
+  color:var(--text);line-height:1.5;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;padding:22px 16px;position:sticky;top:0;z-index:10;
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+.header-inner{max-width:1050px;margin:auto}
+.brand{font-size:14px;font-weight:700;letter-spacing:.5px;opacity:.95}
+h1{margin:5px 0;font-size:25px}
+.subtitle{opacity:.9;font-size:14px}
+.topbar{
+  max-width:1050px;margin:14px auto 0;display:flex;gap:10px;flex-wrap:wrap;
+}
+.badge{
+  background:white;color:var(--primary);padding:7px 12px;border-radius:20px;
+  font-weight:700;font-size:13px;
+}
+.timer{
+  margin-left:auto;background:#111827;color:#fff;padding:7px 14px;
+  border-radius:20px;font-weight:700;min-width:100px;text-align:center;
+}
+main{max-width:1050px;margin:20px auto;padding:0 12px}
+.instructions,.question,.result{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+.instructions h2{margin-top:0;color:var(--primary)}
+.instructions ul{margin-bottom:0}
+.progress-wrap{margin:12px 0}
+.progress{height:9px;background:#e5e7eb;border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--primary2);transition:.25s}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qno{
+  color:var(--primary);font-weight:800;font-size:15px;min-width:32px;
+}
+.qtext{font-size:17px;font-weight:700;flex:1}
+.topic{
+  font-size:11px;background:#f3e8f1;color:var(--primary);padding:4px 8px;
+  border-radius:10px;white-space:nowrap;
+}
+.options{margin-top:14px;display:grid;gap:9px}
+.option{
+  border:1px solid #d9dde5;border-radius:10px;padding:11px 12px;cursor:pointer;
+  display:flex;gap:10px;align-items:flex-start;transition:.15s;background:#fff;
+}
+.option:hover{border-color:var(--primary2);background:#fff7fb}
+.option input{margin-top:4px;accent-color:var(--primary2)}
+.option.selected{border-color:var(--primary2);background:#fff0f7}
+.actions{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0;
+}
+button{
+  border:0;border-radius:10px;padding:12px 22px;font-weight:800;cursor:pointer;
+  font-size:15px;
+}
+.primary{background:var(--primary);color:white}
+.secondary{background:#e5e7eb;color:#111827}
+.danger{background:#fee2e2;color:#991b1b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none}
+.score{
+  font-size:42px;font-weight:900;color:var(--primary);text-align:center;
+}
+.result-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0;
+}
+.stat{background:#f8fafc;border:1px solid var(--border);padding:12px;border-radius:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.review{margin-top:20px}
+.review-item{border-top:1px solid var(--border);padding:14px 0}
+.correct{color:var(--good);font-weight:700}
+.wrong{color:var(--bad);font-weight:700}
+.answer{background:#f0fdf4;border-left:4px solid var(--good);padding:8px;margin-top:8px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:650px){
+  h1{font-size:20px}
+  .timer{margin-left:0}
+  .result-grid{grid-template-columns:repeat(2,1fr)}
+  .qhead{flex-wrap:wrap}
+  .topic{order:3}
+}
+</style>
 </head>
-
 <body>
-
-<div class="game-container">
-
-    <!-- =========================
-         SCHOOL BRANDING
-    ========================== -->
-
-    <div class="school-name">
-        🏫 AVIR - RBGS, Pallikaranai
+<header>
+  <div class="header-inner">
+    <div class="brand">Aruvitha - RBGS PSALLIKARANAI</div>
+    <h1>Class 10 Mathematics — Statistics Mock Test</h1>
+    <div class="subtitle">Mean • Median • Mode • Grouped Data • Case-Based Questions</div>
+    <div class="topbar">
+      <span class="badge">30 Questions</span>
+      <span class="badge">1 Mark Each</span>
+      <span class="badge">45 Minutes</span>
+      <span class="timer" id="timer">45:00</span>
     </div>
+  </div>
+</header>
 
-    <h1>
-        🌟 Word Match Game 🌟
-    </h1>
+<main>
+<section class="instructions">
+  <h2>Instructions</h2>
+  <ul>
+    <li>Choose the best answer for every question.</li>
+    <li>There are <b>30 MCQs</b>. Each question carries 1 mark.</li>
+    <li>Use the Submit Test button when you finish. The score and detailed answers will appear.</li>
+    <li>The questions are newly prepared from the Statistics topics shown in the supplied Class 10 material.</li>
+  </ul>
+  <div class="progress-wrap">
+    <div id="progressText">Answered: 0 / 30</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+</section>
 
-    <div class="subtitle">
-        Learn • Match • Play
-    </div>
+<div id="quiz"></div>
 
-
-    <!-- =========================
-         SCORE BOARD
-    ========================== -->
-
-    <div class="score-board">
-
-        <div class="score-item">
-            ⭐ Score:
-            <span id="score">0</span>
-        </div>
-
-        <div class="score-item">
-            🏆 Correct:
-            <span id="correct">0</span>
-        </div>
-
-        <div class="score-item">
-            ❤️ Lives:
-            <span id="lives">3</span>
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         GAME SCREEN
-    ========================== -->
-
-    <div id="gameScreen">
-
-        <div class="game-area">
-
-            <!-- PICTURE -->
-
-            <div>
-
-                <div class="section-title">
-                    🖼️ What is this?
-                </div>
-
-                <div class="picture-card">
-
-                    <div
-                        class="picture"
-                        id="picture">
-                        🍎
-                    </div>
-
-                    <div class="picture-name">
-                        Choose the matching word
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- WORDS -->
-
-            <div>
-
-                <div class="section-title">
-                    🔤 Choose the word
-                </div>
-
-                <div
-                    class="words"
-                    id="words">
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- MESSAGE -->
-
-        <div
-            class="message"
-            id="message">
-        </div>
-
-
-        <!-- NEXT -->
-
-        <button
-            class="next-button hidden"
-            id="nextButton">
-            Next ➡️
-        </button>
-
-
-        <!-- PROGRESS -->
-
-        <div class="progress">
-
-            Question
-            <span id="questionNumber">1</span>
-            /
-            <span id="totalQuestions">10</span>
-
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         FINAL SCREEN
-    ========================== -->
-
-    <div
-        id="finalScreen"
-        class="final-screen hidden">
-
-        <h2>
-            🎉 Great Job! 🎉
-        </h2>
-
-        <div
-            class="stars"
-            id="finalStars">
-            ⭐⭐⭐
-        </div>
-
-        <div class="final-score">
-
-            <span id="finalScore">
-                0
-            </span>
-
-            Points
-
-        </div>
-
-        <div class="final-message">
-
-            You completed the Word Match Game! 🌟
-
-        </div>
-
-        <button
-            class="restart-button"
-            onclick="restartGame()">
-
-            🔄 Play Again
-
-        </button>
-
-    </div>
-
-
-    <!-- =========================
-         FOOTER
-    ========================== -->
-
-    <footer class="developer-credit">
-
-        🎓 Developed by
-        <strong>
-            AVIR - RBGS, Pallikaranai
-        </strong>
-
-        <div class="learning-text">
-            Kids Learning & Educational Game
-        </div>
-
-    </footer>
-
+<div class="actions">
+  <button class="secondary" id="clearBtn">Clear Answers</button>
+  <button class="primary" id="submitBtn">Submit Test</button>
 </div>
 
+<section class="result" id="result">
+  <h2 style="text-align:center;color:var(--primary)">Test Result</h2>
+  <div class="score" id="score"></div>
+  <div class="result-grid">
+    <div class="stat"><b id="correctCount">0</b>Correct</div>
+    <div class="stat"><b id="wrongCount">0</b>Wrong</div>
+    <div class="stat"><b id="unansweredCount">0</b>Unanswered</div>
+    <div class="stat"><b id="percentage">0%</b>Percentage</div>
+  </div>
+  <div class="actions">
+    <button class="primary" onclick="location.reload()">Try Again</button>
+  </div>
+  <div class="review" id="review"></div>
+</section>
+</main>
+
+<footer>
+  Class 10 Mathematics • Statistics Mock Test • Aruvitha - RBGS PSallikaranai
+</footer>
 
 <script>
-
-    // ==========================================
-    // GAME QUESTIONS
-    // ==========================================
-
-    const questions = [
-
-        {
-            picture: "🍎",
-            answer: "Apple",
-            options: [
-                "Apple",
-                "Ball",
-                "Dog",
-                "Fish"
-            ]
-        },
-
-        {
-            picture: "🐶",
-            answer: "Dog",
-            options: [
-                "Cat",
-                "Dog",
-                "Sun",
-                "Book"
-            ]
-        },
-
-        {
-            picture: "🐱",
-            answer: "Cat",
-            options: [
-                "Fish",
-                "Apple",
-                "Cat",
-                "Car"
-            ]
-        },
-
-        {
-            picture: "⚽",
-            answer: "Ball",
-            options: [
-                "Ball",
-                "Tree",
-                "Fish",
-                "House"
-            ]
-        },
-
-        {
-            picture: "🐟",
-            answer: "Fish",
-            options: [
-                "Dog",
-                "Fish",
-                "Moon",
-                "Book"
-            ]
-        },
-
-        {
-            picture: "🌞",
-            answer: "Sun",
-            options: [
-                "Moon",
-                "Sun",
-                "Apple",
-                "Car"
-            ]
-        },
-
-        {
-            picture: "🚗",
-            answer: "Car",
-            options: [
-                "Bus",
-                "Car",
-                "Fish",
-                "Cat"
-            ]
-        },
-
-        {
-            picture: "📚",
-            answer: "Book",
-            options: [
-                "Book",
-                "Ball",
-                "Dog",
-                "Tree"
-            ]
-        },
-
-        {
-            picture: "🌳",
-            answer: "Tree",
-            options: [
-                "Sun",
-                "Tree",
-                "House",
-                "Fish"
-            ]
-        },
-
-        {
-            picture: "🏠",
-            answer: "House",
-            options: [
-                "Car",
-                "Book",
-                "House",
-                "Apple"
-            ]
-        }
-
-    ];
-
-
-    // ==========================================
-    // GAME VARIABLES
-    // ==========================================
-
-    let currentQuestion = 0;
-
-    let score = 0;
-
-    let correctAnswers = 0;
-
-    let lives = 3;
-
-    let answered = false;
-
-
-    // ==========================================
-    // HTML ELEMENTS
-    // ==========================================
-
-    const picture =
-        document.getElementById("picture");
-
-    const words =
-        document.getElementById("words");
-
-    const message =
-        document.getElementById("message");
-
-    const nextButton =
-        document.getElementById("nextButton");
-
-    const scoreDisplay =
-        document.getElementById("score");
-
-    const correctDisplay =
-        document.getElementById("correct");
-
-    const livesDisplay =
-        document.getElementById("lives");
-
-    const questionNumber =
-        document.getElementById("questionNumber");
-
-    const totalQuestions =
-        document.getElementById("totalQuestions");
-
-    const gameScreen =
-        document.getElementById("gameScreen");
-
-    const finalScreen =
-        document.getElementById("finalScreen");
-
-    const finalScore =
-        document.getElementById("finalScore");
-
-    const finalStars =
-        document.getElementById("finalStars");
-
-
-    totalQuestions.textContent =
-        questions.length;
-
-
-    // ==========================================
-    // LOAD QUESTION
-    // ==========================================
-
-    function loadQuestion() {
-
-        answered = false;
-
-        message.textContent = "";
-
-        nextButton.classList.add("hidden");
-
-        const question =
-            questions[currentQuestion];
-
-
-        picture.textContent =
-            question.picture;
-
-
-        questionNumber.textContent =
-            currentQuestion + 1;
-
-
-        words.innerHTML = "";
-
-
-        // Shuffle answers
-
-        const shuffledOptions =
-            [...question.options]
-                .sort(() => Math.random() - 0.5);
-
-
-        shuffledOptions.forEach(word => {
-
-            const button =
-                document.createElement("button");
-
-
-            button.className =
-                "word-button";
-
-
-            button.textContent =
-                word;
-
-
-            button.onclick =
-                () => checkAnswer(
-                    button,
-                    word
-                );
-
-
-            words.appendChild(button);
-
-        });
-
-    }
-
-
-    // ==========================================
-    // CHECK ANSWER
-    // ==========================================
-
-    function checkAnswer(
-        button,
-        selectedWord
-    ) {
-
-        if (answered) {
-            return;
-        }
-
-
-        const question =
-            questions[currentQuestion];
-
-
-        // CORRECT
-
-        if (
-            selectedWord ===
-            question.answer
-        ) {
-
-            answered = true;
-
-
-            button.classList.add(
-                "correct"
-            );
-
-
-            score += 10;
-
-            correctAnswers++;
-
-
-            scoreDisplay.textContent =
-                score;
-
-
-            correctDisplay.textContent =
-                correctAnswers;
-
-
-            message.textContent =
-                "🎉 Correct! Excellent! ⭐";
-
-
-            speak(
-                "Excellent! Correct answer!"
-            );
-
-
-            nextButton.classList.remove(
-                "hidden"
-            );
-
-        }
-
-
-        // WRONG
-
-        else {
-
-            button.classList.add(
-                "wrong"
-            );
-
-
-            lives--;
-
-
-            livesDisplay.textContent =
-                lives;
-
-
-            message.textContent =
-                "😊 Try again!";
-
-
-            speak(
-                "Try again!"
-            );
-
-
-            if (lives <= 0) {
-
-                answered = true;
-
-
-                message.textContent =
-                    "💪 Good try!";
-
-
-                revealAnswer();
-
-
-                nextButton.classList.remove(
-                    "hidden"
-                );
-
-            }
-
-        }
-
-    }
-
-
-    // ==========================================
-    // SHOW CORRECT ANSWER
-    // ==========================================
-
-    function revealAnswer() {
-
-        const question =
-            questions[currentQuestion];
-
-
-        const buttons =
-            document.querySelectorAll(
-                ".word-button"
-            );
-
-
-        buttons.forEach(button => {
-
-            if (
-                button.textContent ===
-                question.answer
-            ) {
-
-                button.classList.add(
-                    "correct"
-                );
-
-            }
-
-        });
-
-    }
-
-
-    // ==========================================
-    // NEXT QUESTION
-    // ==========================================
-
-    nextButton.addEventListener(
-        "click",
-        () => {
-
-            currentQuestion++;
-
-
-            if (
-                currentQuestion >=
-                questions.length
-            ) {
-
-                showFinalScreen();
-
-            }
-
-            else {
-
-                loadQuestion();
-
-            }
-
-        }
-    );
-
-
-    // ==========================================
-    // FINAL SCREEN
-    // ==========================================
-
-    function showFinalScreen() {
-
-        gameScreen.classList.add(
-            "hidden"
-        );
-
-
-        finalScreen.classList.remove(
-            "hidden"
-        );
-
-
-        finalScore.textContent =
-            score;
-
-
-        let stars = "";
-
-
-        if (score >= 90) {
-
-            stars =
-                "⭐⭐⭐⭐⭐";
-
-        }
-
-        else if (score >= 70) {
-
-            stars =
-                "⭐⭐⭐⭐";
-
-        }
-
-        else if (score >= 50) {
-
-            stars =
-                "⭐⭐⭐";
-
-        }
-
-        else if (score >= 30) {
-
-            stars =
-                "⭐⭐";
-
-        }
-
-        else {
-
-            stars =
-                "⭐";
-
-        }
-
-
-        finalStars.textContent =
-            stars;
-
-
-        speak(
-            "Great job! Game completed!"
-        );
-
-    }
-
-
-    // ==========================================
-    // RESTART
-    // ==========================================
-
-    function restartGame() {
-
-        currentQuestion = 0;
-
-        score = 0;
-
-        correctAnswers = 0;
-
-        lives = 3;
-
-
-        scoreDisplay.textContent =
-            "0";
-
-
-        correctDisplay.textContent =
-            "0";
-
-
-        livesDisplay.textContent =
-            "3";
-
-
-        gameScreen.classList.remove(
-            "hidden"
-        );
-
-
-        finalScreen.classList.add(
-            "hidden"
-        );
-
-
-        loadQuestion();
-
-    }
-
-
-    // ==========================================
-    // TEXT TO SPEECH
-    // ==========================================
-
-    function speak(text) {
-
-        if (
-            "speechSynthesis"
-            in window
-        ) {
-
-            window.speechSynthesis.cancel();
-
-
-            const speech =
-                new SpeechSynthesisUtterance(
-                    text
-                );
-
-
-            speech.rate = 0.8;
-
-            speech.pitch = 1.2;
-
-
-            window.speechSynthesis.speak(
-                speech
-            );
-
-        }
-
-    }
-
-
-    // ==========================================
-    // START GAME
-    // ==========================================
-
-    loadQuestion();
-
+const questions = [
+{
+ q:"The mean of 8, 12, 15 and 5 is:",
+ options:["8","9","10","12"], answer:2, topic:"Mean"
+},
+{
+ q:"If the mean of 10 observations is 24 and each observation is increased by 5, the new mean is:",
+ options:["19","24","29","120"], answer:2, topic:"Mean"
+},
+{
+ q:"If every observation in a data set is multiplied by 3, the mean becomes:",
+ options:["Mean + 3","Mean − 3","3 × Mean","Mean ÷ 3"], answer:2, topic:"Mean"
+},
+{
+ q:"The sum of deviations of observations from their arithmetic mean is:",
+ options:["1","0","n","The mean"], answer:1, topic:"Mean"
+},
+{
+ q:"The median of 3, 5, 7, 9 and 11 is:",
+ options:["5","6","7","9"], answer:2, topic:"Median"
+},
+{
+ q:"The median of 4, 7, 2, 9, 6 and 1 is:",
+ options:["4.5","5","5.5","6"], answer:2, topic:"Median"
+},
+{
+ q:"The mode of the data 4, 7, 5, 7, 9, 7, 6, 5 is:",
+ options:["5","6","7","9"], answer:2, topic:"Mode"
+},
+{
+ q:"For a moderately skewed distribution, the empirical relation is:",
+ options:[
+ "Mode = 3 Mean − 2 Median",
+ "Mode = 3 Median − 2 Mean",
+ "Mean = 3 Mode − 2 Median",
+ "Median = 3 Mean − 2 Mode"
+ ], answer:1, topic:"Mean–Median–Mode"
+},
+{
+ q:"The class mark of the class interval 20–30 is:",
+ options:["20","25","30","50"], answer:1, topic:"Grouped Data"
+},
+{
+ q:"For the class interval 45–55, the class mark is:",
+ options:["45","50","55","100"], answer:1, topic:"Grouped Data"
+},
+{
+ q:"In a grouped frequency distribution, the class having the highest frequency is called the:",
+ options:["Median class","Mean class","Modal class","Continuous class"], answer:2, topic:"Mode"
+},
+{
+ q:"For grouped data, the median class is the class whose cumulative frequency is:",
+ options:["Less than n/2","Just greater than or equal to n/2","Equal to n","Always the highest"], answer:1, topic:"Median"
+},
+{
+ q:"The correct formula for the median of grouped data is:",
+ options:[
+ "l + [(n/2 − cf)/f] × h",
+ "l + [(n − cf)/f] × h",
+ "l + [(cf − n/2)/f] × h",
+ "l + [(n/2 + cf)/f] × h"
+ ], answer:0, topic:"Median Formula"
+},
+{
+ q:"The correct formula for the mode of grouped data is:",
+ options:[
+ "l + [(f1 − f0)/(2f1 − f0 − f2)] × h",
+ "l + [(f0 − f1)/(2f1 − f0 − f2)] × h",
+ "l + [(f1 + f0)/(2f1 + f0 + f2)] × h",
+ "l + [(f2 − f0)/(2f1 − f0 − f2)] × h"
+ ], answer:0, topic:"Mode Formula"
+},
+{
+ q:"If the mean of 25 observations is 36, the sum of all observations is:",
+ options:["61","900","936","25"], answer:1, topic:"Mean"
+},
+{
+ q:"The mean of 150 students is 60 kg. Boys have mean 70 kg and girls have mean 55 kg. The numbers of boys and girls are:",
+ options:["50 and 100","60 and 90","100 and 50","75 and 75"], answer:0, topic:"Combined Mean"
+},
+{
+ q:"The mean of 20 observations is 19.3. A new observation is added and the mean decreases by 0.5. The new observation is:",
+ options:["8.8","9.8","18.8","20.3"], answer:0, topic:"Mean"
+},
+{
+ q:"Ten consecutive odd numbers have mean 120. The mean of the first five numbers is:",
+ options:["113","115","117","119"], answer:1, topic:"Mean"
+},
+{
+ q:"The sum of 49 consecutive integers is 7⁵. The median of the integers is:",
+ options:["7","49","343","2401"], answer:1, topic:"Median"
+},
+{
+ q:"For the grouped data below, identify the median class: frequencies 4, 5, 13, 20, 14, 12 for classes 65–85, 85–105, 105–125, 125–145, 145–165, 165–185.",
+ options:["105–125","125–145","145–165","165–185"], answer:1, topic:"Grouped Median"
+},
+{
+ q:"A grouped distribution has modal class 340–349, with f₀=38, f₁=48 and f₂=27. Using class boundaries, the approximate mode is closest to:",
+ options:["336.41","340.50","342.73","347.20"], answer:2, topic:"Grouped Mode"
+},
+{
+ q:"The variable values are 1, 2, 3, 4, 5 with frequencies 4, 5, y, 1, 2. If the mean is 2.6, then y is:",
+ options:["6","7","8","9"], answer:2, topic:"Frequency"
+},
+{
+ q:"A distribution has frequencies 4, x, 12, 15, 13, y, 14, 6 with total 80. If the median is 206 for classes 170–180 through 240–250, then x + y is:",
+ options:["14","15","16","17"], answer:2, topic:"Grouped Median"
+},
+{
+ q:"For the age groups 6–8, 8–10, 10–12, 12–14, 14–16, the frequencies are 43, 58, 70, 42, 27. The modal class is:",
+ options:["8–10","10–12","12–14","14–16"], answer:1, topic:"Case Based"
+},
+{
+ q:"For the same age distribution (43, 58, 70, 42, 27), the approximate mode is:",
+ options:["9.8 years","10.6 years","11.5 years","12.4 years"], answer:1, topic:"Case Based"
+},
+{
+ q:"For the work-time distribution 15–19, 20–24, 25–29, 30–34, 35–39 with frequencies 10, 15, 12, 8, 5, Σxᵢfᵢ is:",
+ options:["1200","1250","1265","1300"], answer:2, topic:"Case Based"
+},
+{
+ q:"For the same work-time distribution, the approximate mean time is:",
+ options:["22.5 hours","24.0 hours","25.3 hours","27.0 hours"], answer:2, topic:"Case Based"
+},
+{
+ q:"For daily bus distances 200–209, 210–219, 220–229, 230–239, 240–249 with frequencies 4, 14, 26, 10, 6, the median class is:",
+ options:["210–219","220–229","230–239","240–249"], answer:1, topic:"Case Based"
+},
+{
+ q:"For the same bus-distance distribution, the approximate median distance is:",
+ options:["222 km","224.1 km","225 km","230 km"], answer:1, topic:"Case Based"
+},
+{
+ q:"If the mean is 30 and median is 80, then using Mode = 3 Median − 2 Mean, the mode is:",
+ options:["60","100","180","240"], answer:2, topic:"Mean–Median–Mode"
+}
+];
+
+let answers = Array(questions.length).fill(null);
+let submitted = false;
+let timeLeft = 45 * 60;
+
+function renderQuiz(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = questions.map((item,i)=>`
+    <section class="question" id="q${i}">
+      <div class="qhead">
+        <div class="qno">Q${i+1}</div>
+        <div class="qtext">${item.q}</div>
+        <div class="topic">${item.topic}</div>
+      </div>
+      <div class="options">
+        ${item.options.map((op,j)=>`
+          <label class="option ${answers[i]===j?'selected':''}" data-q="${i}" data-a="${j}">
+            <input type="radio" name="q${i}" value="${j}" ${answers[i]===j?'checked':''}>
+            <span><b>${String.fromCharCode(65+j)}.</b> ${op}</span>
+          </label>
+        `).join("")}
+      </div>
+    </section>
+  `).join("");
+
+  document.querySelectorAll(".option").forEach(el=>{
+    el.addEventListener("click",()=>{
+      if(submitted) return;
+      const qi=Number(el.dataset.q), ai=Number(el.dataset.a);
+      answers[qi]=ai;
+      document.querySelectorAll(`[data-q="${qi}"]`).forEach(x=>x.classList.remove("selected"));
+      el.classList.add("selected");
+      el.querySelector("input").checked=true;
+      updateProgress();
+    });
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const count=answers.filter(x=>x!==null).length;
+  document.getElementById("progressText").textContent=`Answered: ${count} / ${questions.length}`;
+  document.getElementById("progressBar").style.width=(count/questions.length*100)+"%";
+}
+
+function clearAnswers(){
+  if(submitted) return;
+  answers=Array(questions.length).fill(null);
+  renderQuiz();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function formatTime(s){
+  const m=Math.floor(s/60), sec=s%60;
+  return `${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+function submitTest(auto=false){
+  if(submitted) return;
+  if(!auto){
+    const unanswered=answers.filter(x=>x===null).length;
+    if(unanswered>0 && !confirm(`You have ${unanswered} unanswered question(s). Submit anyway?`)) return;
+  }
+  submitted=true;
+  clearInterval(timer);
+  let correct=0;
+  answers.forEach((a,i)=>{if(a===questions[i].answer) correct++;});
+  const unanswered=answers.filter(x=>x===null).length;
+  const wrong=questions.length-correct-unanswered;
+  const pct=(correct/questions.length*100).toFixed(1);
+
+  document.getElementById("score").textContent=`${correct} / ${questions.length}`;
+  document.getElementById("correctCount").textContent=correct;
+  document.getElementById("wrongCount").textContent=wrong;
+  document.getElementById("unansweredCount").textContent=unanswered;
+  document.getElementById("percentage").textContent=pct+"%";
+
+  document.getElementById("review").innerHTML="<h3>Answer Review</h3>"+questions.map((item,i)=>{
+    const user=answers[i];
+    const ok=user===item.answer;
+    return `<div class="review-item">
+      <b>Q${i+1}. ${item.q}</b><br>
+      <span class="${ok?'correct':'wrong'}">${ok?'✓ Correct':'✗ Incorrect / Unanswered'}</span>
+      ${user!==null?`<div>Your answer: ${String.fromCharCode(65+user)}. ${item.options[user]}</div>`:"<div>Your answer: Not answered</div>"}
+      <div class="answer">Correct answer: <b>${String.fromCharCode(65+item.answer)}. ${item.options[item.answer]}</b></div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("result").style.display="block";
+  document.getElementById("submitBtn").disabled=true;
+  document.getElementById("clearBtn").disabled=true;
+  window.scrollTo({top:document.getElementById("result").offsetTop-20,behavior:"smooth"});
+}
+
+document.getElementById("submitBtn").addEventListener("click",()=>submitTest(false));
+document.getElementById("clearBtn").addEventListener("click",clearAnswers);
+
+const timer=setInterval(()=>{
+  if(submitted) return;
+  timeLeft--;
+  document.getElementById("timer").textContent=formatTime(Math.max(timeLeft,0));
+  if(timeLeft<=0){
+    document.getElementById("timer").textContent="00:00";
+    submitTest(true);
+  }
+},1000);
+
+renderQuiz();
 </script>
-
 </body>
 </html>
